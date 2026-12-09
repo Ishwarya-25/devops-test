@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Status Dashboard - Release v1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Service Status Dashboard</h1>
+        <span class="version">Release v1</span>
+    </header>
+
+    <section class="banner">
+        <strong>Some services are affected</strong> -
+        1 Operational, 1 Degraded, and 1 Outage.
+    </section>
+
+    <section class="filter-section">
+        <label for="status-filter">Filter by Status:</label>
+        <select id="status-filter">
+            <option value="all">All Status</option>
+            <option value="Operational">Operational</option>
+            <option value="Degraded">Degraded</option>
+            <option value="Outage">Outage</option>
+        </select>
+    </section>
+
+    <section class="table-section">
+        <table>
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Status</th>
+                    <th>Latest Update</th>
+                </tr>
+            </thead>
+            <tbody id="service-table">
+                <tr data-status="Operational">
+                    <td>Employee Portal</td>
+                    <td class="operational">Operational</td>
+                    <td>All systems are running normally.</td>
+                </tr>
+                <tr data-status="Degraded">
+                    <td>Payments API</td>
+                    <td class="degraded">Degraded</td>
+                    <td>Higher response times are being investigated.</td>
+                </tr>
+                <tr data-status="Outage">
+                    <td>Notification Service</td>
+                    <td class="outage">Outage</td>
+                    <td>Service unavailable. Engineers are working on recovery.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="incident-section">
+        <h2>Report an Incident</h2>
+
+        <form id="incident-form">
+            <label for="service">Service</label>
+            <select id="service" required>
+                <option value="">Select Service</option>
+                <option>Employee Portal</option>
+                <option>Payments API</option>
+                <option>Notification Service</option>
+            </select>
+
+            <label for="summary">Summary</label>
+            <textarea
+                id="summary"
+                rows="4"
+                placeholder="Describe the issue..."
+                required></textarea>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <button id="report-btn" class="report-btn">
+            Demo Report
+        </button>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
