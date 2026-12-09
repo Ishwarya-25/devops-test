@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Service Status Dashboard - Release v1</title>
+    <title>Service Status Dashboard - Release v2</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
 
     <section class="banner">
         <strong>Some services are affected</strong> -
-        1 Operational, 1 Degraded, and 1 Outage.
+        1 Operational, 0 Degraded, and 1 Outage.
     </section>
 
     <section class="filter-section">
@@ -45,8 +45,8 @@
                 </tr>
                 <tr data-status="Degraded">
                     <td>Payments API</td>
-                    <td class="degraded">Degraded</td>
-                    <td>Higher response times are being investigated.</td>
+                    <td class="degraded">operational</td>
+                    <td>payment confirmations may take longer than usual.</td>
                 </tr>
                 <tr data-status="Outage">
                     <td>Notification Service</td>
@@ -60,7 +60,7 @@
     <section class="incident-section">
         <h2>Report an Incident</h2>
 
-        <form id="incident-preview">
+        <form id="incident-form">
             <label for="service">Service</label>
             <select id="service" required>
                 <option value="">Select Service</option>
